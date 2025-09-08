@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2rem; }
+    input, button { padding: 0.5rem; margin-top: 1rem; }
+    #displayInput { margin-top: 1rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Search Something</h1>
+  <form action="https://formspree.io/f/xnnblopv" method="POST">
+    <label for="search">Enter your query:</label><br>
+    <input type="text" id="search" name="searchQuery" required>
+    <p id="displayInput"></p>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const input = document.getElementById('search');
+    const display = document.getElementById('displayInput');
+
+    input.addEventListener('input', () => {
+      display.textContent = `You typed: ${input.value}`;
+    });
+  </script>
+</body>
+</html>
